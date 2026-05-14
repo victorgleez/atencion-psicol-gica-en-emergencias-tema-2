@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T2 - Reacciones Psicológicas en Emergencias</title>
+<style>
+:root{--az:#185FA5;--az-c:#E6F1FB;--ve:#3B6D11;--ve-c:#EAF3DE;--mo:#534AB7;--mo-c:#EEEDFE;--co:#993C1D;--co-c:#FAECE7;--am:#854F0B;--am-c:#FAEEDA;--ro:#A32D2D;--ro-c:#FCEBEB;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#0f1117;color:#e8e8e8;line-height:1.6;padding:0;}
+.hero{background:linear-gradient(135deg,#1a1035 0%,#0f1225 100%);padding:2.5rem 2rem 1.5rem;text-align:center;border-bottom:1px solid #2a2f4a;}
+.hero h1{font-size:2rem;font-weight:800;background:linear-gradient(90deg,#f87171,#fb923c,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.4rem;}
+.hero p{color:#94a3b8;font-size:.95rem;}
+.nav{display:flex;flex-wrap:wrap;gap:.4rem;padding:.8rem 1.5rem;background:#161b2e;border-bottom:1px solid #2a2f4a;position:sticky;top:0;z-index:100;}
+.nav a{font-size:.75rem;padding:.25rem .7rem;border-radius:999px;background:#1e2440;color:#94a3b8;text-decoration:none;border:1px solid #2a3050;transition:all .2s;}
+.nav a:hover{background:#2a3260;color:#e2e8f0;}
+.container{max-width:960px;margin:0 auto;padding:1.5rem 1.2rem;}
+.section{background:#161b2e;border:1px solid #2a3050;border-radius:16px;margin-bottom:1.5rem;overflow:hidden;}
+.sh{padding:.85rem 1.25rem;display:flex;align-items:center;gap:.65rem;border-bottom:1px solid #2a3050;}
+.sn{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;flex-shrink:0;}
+.st{font-size:1.05rem;font-weight:700;}
+.sb{padding:1.25rem 1.5rem;}
+.s-ro .sh{background:#1a0a0a;} .s-ro .sn{background:#A32D2D;color:#fff;} .s-ro .st{color:#f87171;}
+.s-az .sh{background:#0a1525;} .s-az .sn{background:#185FA5;color:#fff;} .s-az .st{color:#6fb3f7;}
+.s-ve .sh{background:#0a1505;} .s-ve .sn{background:#3B6D11;color:#fff;} .s-ve .st{color:#86efac;}
+.s-am .sh{background:#160e04;} .s-am .sn{background:#854F0B;color:#fff;} .s-am .st{color:#fbbf24;}
+.s-mo .sh{background:#120e20;} .s-mo .sn{background:#534AB7;color:#fff;} .s-mo .st{color:#c4b5fd;}
+.s-co .sh{background:#170805;} .s-co .sn{background:#993C1D;color:#fff;} .s-co .st{color:#fb923c;}
+.mnemo{background:#1e2440;border:2px solid #3a4080;border-radius:12px;padding:.9rem 1.1rem;margin:1rem 0;text-align:center;}
+.mnemo-l{font-size:.68rem;color:#64748b;text-transform:uppercase;letter-spacing:2px;margin-bottom:.4rem;}
+.mnemo-w{font-size:1.6rem;font-weight:900;letter-spacing:3px;color:#a78bfa;}
+.mnemo-e{font-size:.82rem;color:#94a3b8;margin-top:.35rem;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:.65rem;margin:.8rem 0;}
+.card{background:#1e2440;border:1px solid #2a3050;border-radius:10px;padding:.8rem .9rem;}
+.ct{font-weight:700;font-size:.86rem;margin-bottom:.25rem;}
+.cb{font-size:.8rem;color:#94a3b8;line-height:1.5;}
+.c-ro .ct{color:#f87171;} .c-az .ct{color:#6fb3f7;} .c-ve .ct{color:#86efac;}
+.c-am .ct{color:#fbbf24;} .c-mo .ct{color:#c4b5fd;} .c-co .ct{color:#fb923c;}
+.alert{border-radius:8px;padding:.7rem .9rem;margin:.65rem 0;font-size:.83rem;border-left:3px solid;}
+.ai{background:#0d1f3a;border-color:#185FA5;color:#93c5fd;}
+.aw{background:#1a0e04;border-color:#d97706;color:#fcd34d;}
+.ao{background:#0a1405;border-color:#3B6D11;color:#86efac;}
+.ar{background:#1a0505;border-color:#A32D2D;color:#fca5a5;}
+table{width:100%;border-collapse:collapse;font-size:.84rem;margin:.8rem 0;}
+th{background:#1e2440;color:#94a3b8;padding:.5rem .8rem;text-align:left;font-size:.73rem;text-transform:uppercase;letter-spacing:1px;}
+td{padding:.5rem .8rem;border-top:1px solid #2a3050;vertical-align:top;}
+tr:hover td{background:#1a1f35;}
+h3{color:#e2e8f0;font-size:.9rem;margin:1rem 0 .5rem;font-weight:700;}
+p{margin-bottom:.55rem;font-size:.88rem;color:#cbd5e1;}
+ul{padding-left:1.1rem;margin-bottom:.55rem;}
+li{font-size:.84rem;color:#94a3b8;margin-bottom:.18rem;}
+strong{color:#e2e8f0;font-weight:700;}
+em{color:#a78bfa;font-style:italic;}
+.tag{display:inline-block;padding:.15rem .5rem;border-radius:999px;font-size:.72rem;font-weight:600;margin:.12rem;}
+.t-ro{background:#7f1d1d;color:#fecaca;} .t-az{background:#1e3a8a;color:#bfdbfe;}
+.t-ve{background:#14532d;color:#bbf7d0;} .t-am{background:#78350f;color:#fde68a;}
+.t-mo{background:#4c1d95;color:#ddd6fe;} .t-co{background:#7c2d12;color:#fed7aa;}
+.num-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.55rem;margin:.8rem 0;}
+.num-card{background:#1e2440;border:1px solid #2a3050;border-radius:10px;padding:.75rem .9rem;display:flex;gap:.75rem;align-items:flex-start;}
+.num-badge{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.8rem;flex-shrink:0;background:#A32D2D;color:#fff;}
+.num-name{font-weight:700;font-size:.85rem;color:#f87171;margin-bottom:.2rem;}
+.num-def{font-size:.77rem;color:#94a3b8;line-height:1.45;}
+.num-ej{font-size:.74rem;color:#64748b;margin-top:.2rem;font-style:italic;}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>⚡ T2 · Reacciones Psicológicas en Emergencias</h1>
+  <p>Resumen nemotécnico completo · APSE02 · 41 páginas condensadas</p>
+</div>
+<nav class="nav">
+  <a href="#s1">Mecanismos defensa</a>
+  <a href="#s2">Enfermedad</a>
+  <a href="#s3">Estrés/Ansiedad</a>
+  <a href="#s4">Fuentes estrés</a>
+  <a href="#s5">4 Respuestas estrés</a>
+  <a href="#s6">El miedo</a>
+  <a href="#s7">Trastornos</a>
+</nav>
+<div class="container">
+
+<!-- S1 MECANISMOS DEFENSA -->
+<div class="section s-ro" id="s1">
+  <div class="sh"><div class="sn">1</div><div class="st">Los 12 Mecanismos de Defensa de la Personalidad</div></div>
+  <div class="sb">
+    <p>Recursos <strong>inconscientes</strong>, mecánicos e involuntarios que el ser humano usa para reducir la ansiedad. Distorsionan la realidad y son utilizados por <em>todas</em> las personas. Si se usan en exceso pueden generar trastornos.</p>
+    <div class="mnemo">
+      <div class="mnemo-l">Nemotécnico · Los 12 mecanismos</div>
+      <div class="mnemo-w">NR·A·D·AG·II·R·FR·SUB·PRO·REP</div>
+      <div class="mnemo-e"><strong>N</strong>egación · <strong>R</strong>egresión · <strong>A</strong>islamiento · <strong>D</strong>esplazamiento · <strong>A</strong>gresión contra sí mismo · <strong>I</strong>ntroyección · <strong>I</strong>dentificación agresor · <strong>R</strong>acionalización · <strong>F</strong>ormación reactiva · <strong>S</strong>ublimación · <strong>Pro</strong>yección · <strong>Rep</strong>resión</div>
+    </div>
+    <div class="num-grid">
+      <div class="num-card"><div class="num-badge">1</div><div><div class="num-name">NEGACIÓN</div><div class="num-def">Niega por completo una realidad desagradable. Es un engaño a sí mismo.</div><div class="num-ej">Ej: adicto que no acepta serlo.</div></div></div>
+      <div class="num-card"><div class="num-badge">2</div><div><div class="num-name">REGRESIÓN</div><div class="num-def">Adopta conductas de etapas anteriores de su vida (infancia temprana).</div><div class="num-ej">Ej: adulto en posición fetal chupándose el dedo en el caso práctico.</div></div></div>
+      <div class="num-card"><div class="num-badge">3</div><div><div class="num-name">AISLAMIENTO</div><div class="num-def">Separa los afectos de los pensamientos. Muy usado por sanitarios: aíslan tristeza/compasión para trabajar.</div><div class="num-ej">Ej: intubar a un bebé sin que el dolor físico te perturbe.</div></div></div>
+      <div class="num-card"><div class="num-badge">4</div><div><div class="num-name">DESPLAZAMIENTO</div><div class="num-def">Traslada la respuesta emocional a otra situación o persona diferente.</div><div class="num-ej">Ej: discutes con tu jefe y llegas a casa y le gritas a tu familia.</div></div></div>
+      <div class="num-card"><div class="num-badge">5</div><div><div class="num-name">AGRESIÓN CONTRA SÍ MISMO</div><div class="num-def">En vez de dirigir la emoción a otro, la diriges contra ti mismo.</div><div class="num-ej">Ej: el accidentado que se golpeaba la cabeza en el caso práctico.</div></div></div>
+      <div class="num-card"><div class="num-badge">6</div><div><div class="num-name">INTROYECCIÓN / IDENTIFICACIÓN</div><div class="num-def">Adquiere conductas de una persona que admira ante una amenaza.</div><div class="num-ej">Ej: adolescente que imita el estilo de su artista favorito.</div></div></div>
+      <div class="num-card"><div class="num-badge" style="background:#7c2d12">7</div><div><div class="num-name" style="color:#fb923c">IDENTIFICACIÓN CON EL AGRESOR</div><div class="num-def">Variante de la anterior: adquiere conductas <em>negativas</em> del agresor.</div><div class="num-ej">→ <strong>Síndrome de Estocolmo.</strong> El rehén simpatiza con sus captores.</div></div></div>
+      <div class="num-card"><div class="num-badge">8</div><div><div class="num-name">RACIONALIZACIÓN</div><div class="num-def">Distorsiona los hechos de forma racional para que resulten menos amenazantes. Busca justificaciones.</div><div class="num-ej">Ej: conductor que atropelló a un niño: "El chico salió de la nada".</div></div></div>
+      <div class="num-card"><div class="num-badge">9</div><div><div class="num-name">FORMACIÓN REACTIVA</div><div class="num-def">Transforma impulsos inaceptables en aceptables; la conducta muestra lo contrario al deseo real.</div><div class="num-ej">Ej: si te gustaba una chica de pequeño, le tirabas piedras.</div></div></div>
+      <div class="num-card"><div class="num-badge">10</div><div><div class="num-name">SUBLIMACIÓN</div><div class="num-def">Transforma un deseo/impulso inaceptable en algo socialmente aceptable.</div><div class="num-ej">Ej: ante miedo a la sexualidad, ingresar en una orden religiosa.</div></div></div>
+      <div class="num-card"><div class="num-badge">11</div><div><div class="num-name">PROYECCIÓN</div><div class="num-def">Expulsa hacia los demás los comportamientos propios que repudia. "El problema no es mío, es de ellos".</div><div class="num-ej">Ej: persona conflictiva que siempre critica a los demás.</div></div></div>
+      <div class="num-card"><div class="num-badge">12</div><div><div class="num-name">REPRESIÓN</div><div class="num-def">Imposibilidad de recordar situaciones que causaron ansiedad. Elimina recuerdos del consciente.</div><div class="num-ej">Ej: la chica del caso práctico que no recuerda nada del accidente.</div></div></div>
+    </div>
+    <div class="alert aw"><strong>TRAMPA frecuente:</strong> Identificación con el agresor → <strong>Síndrome de Estocolmo</strong> (no Edipo, no Electra, no Edimburgo). Síndrome de Edimburgo es el nombre que se le da a otro fenómeno diferente.</div>
+  </div>
+</div>
+
+<!-- S2 ENFERMEDAD -->
+<div class="section s-az" id="s2">
+  <div class="sh"><div class="sn">2</div><div class="st">El Ser Humano y la Enfermedad</div></div>
+  <div class="sb">
+    <p>La enfermedad genera repercusiones psicológicas además de las físicas. Factores que determinan la respuesta: personalidad, capacidad adaptación, edad, tipo de enfermedad, entorno.</p>
+    <h3>Repercusiones Psicológicas de la Enfermedad</h3>
+    <div class="mnemo">
+      <div class="mnemo-l">Nemotécnico · 5 repercusiones</div>
+      <div class="mnemo-w">A · D · DV · PI · DES</div>
+      <div class="mnemo-e"><strong>A</strong>nsiedad · <strong>D</strong>epresión · <strong>D</strong>es<strong>v</strong>alorización personal · <strong>P</strong>érdida de <strong>i</strong>ndependencia · <strong>Des</strong>arraigo</div>
+    </div>
+    <div class="grid">
+      <div class="card c-az"><div class="ct">Ansiedad</div><div class="cb">Temor a sufrir sufrimiento o muerte. El paciente se vuelve sensible a cualquier información.</div></div>
+      <div class="card c-az"><div class="ct">Depresión</div><div class="cb">Causa: pérdida de ser querido. Consecuencias: ↓ calidad de vida, retraso curación, ↑ riesgo suicida.</div></div>
+      <div class="card c-az"><div class="ct">Desvalorización personal</div><div class="cb">Pérdida de funciones cotidianas (trabajo, casa). Docilidad excesiva, dependencia del personal sanitario, sentimientos amor-odio.</div></div>
+      <div class="card c-az"><div class="ct">Pérdida de independencia</div><div class="cb">Generadora de ansiedad. El paciente rechaza ayuda para mantener sensación de control.</div></div>
+      <div class="card c-az"><div class="ct">Desarraigo</div><div class="cb">Estancia en medio hostil, rodeado de desconocidos. Dificultad para interrelacionarse.</div></div>
+    </div>
+    <div class="alert aw"><strong>Trampa:</strong> Ansiedad + depresión juntas → causan temor a la soledad, miedo a la invalidez o a la muerte. No ansiedad + desarraigo.</div>
+    <h3>Mecanismos de Defensa ante la Enfermedad (los más frecuentes)</h3>
+    <p><span class="tag t-ro">Negación</span> no acepta el diagnóstico · <span class="tag t-ro">Ira</span> conductas agresivas hacia el personal · <span class="tag t-ro">Regresión</span> peticiones caprichosas · <span class="tag t-ro">Represión</span> no habla de la enfermedad · <span class="tag t-ro">Proyección</span> culpa al sanitario · <span class="tag t-ve">Aceptación</span> el más deseable — convierte al paciente en activo de su recuperación.</div>
+  </div>
+</div>
+
+<!-- S3 ESTRÉS -->
+<div class="section s-ve" id="s3">
+  <div class="sh"><div class="sn">3</div><div class="st">Estrés vs Ansiedad</div></div>
+  <div class="sb">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:.8rem 0;">
+      <div class="card c-ve"><div class="ct">ESTRÉS</div><div class="cb">Reacción <strong>fisiológica</strong> ante un estímulo amenazante. Es <em>natural y necesaria</em> para la supervivencia. Hay causa identificable. El estrés produce ansiedad.</div></div>
+      <div class="card c-ve"><div class="ct">ANSIEDAD</div><div class="cb">Respuesta emocional de aprehensión e inquietud que puede ocurrir <em>sin causa aparente</em>. Es una <strong>reacción de alerta general</strong>. Puede existir sin estrés.</div></div>
+    </div>
+    <div class="alert ai"><strong>Regla clave:</strong> El estrés produce ansiedad, pero no necesariamente viceversa. Hay personas con ansiedad que no saben la causa.</div>
+  </div>
+</div>
+
+<!-- S4 FUENTES ESTRÉS -->
+<div class="section s-am" id="s4">
+  <div class="sh"><div class="sn">4</div><div class="st">Situaciones Estresantes — Ámbitos</div></div>
+  <div class="sb">
+    <div class="mnemo">
+      <div class="mnemo-l">4 Ámbitos de estrés</div>
+      <div class="mnemo-w">F · L · S · P</div>
+      <div class="mnemo-e"><strong>F</strong>amiliar · <strong>L</strong>aboral · <strong>S</strong>ocial · <strong>P</strong>ersonal</div>
+    </div>
+    <div class="grid">
+      <div class="card c-am"><div class="ct">🏠 Familiar</div><div class="cb">El más delicado. Maltrato, engaños de pareja, enfermedad, hijos problemáticos, recursos económicos, ruido excesivo en casa.</div></div>
+      <div class="card c-am"><div class="ct">💼 Laboral</div><div class="cb">Mayor productor de ansiedad. Paro, malas relaciones con compañeros, jefes, horarios. <strong>Síndrome de Burnout.</strong></div></div>
+      <div class="card c-am"><div class="ct">🌆 Social</div><div class="cb">Vecinos, locales nocturnos, contaminación, mal funcionamiento de sanidad, tráfico, drogas, <strong>inseguridad ciudadana.</strong></div></div>
+      <div class="card c-am"><div class="ct">👤 Personal</div><div class="cb">Personalidad del individuo: inseguridad, baja autoestima, competitividad, pesimismo, perfeccionismo.</div></div>
+    </div>
+    <div class="alert aw"><strong>Trampa frecuente:</strong> Inseguridad ciudadana → <strong>ámbito SOCIAL</strong> (no personal, no familiar, no laboral).</div>
+  </div>
+</div>
+
+<!-- S5 4 RESPUESTAS AL ESTRÉS -->
+<div class="section s-mo" id="s5">
+  <div class="sh"><div class="sn">5</div><div class="st">Las 4 Respuestas Psicológicas al Estrés</div></div>
+  <div class="sb">
+    <p>Las respuestas al estrés no aparecen de forma aislada, sino que se <strong>retroalimentan entre sí</strong> (positiva y negativamente).</p>
+    <div class="mnemo">
+      <div class="mnemo-l">Nemotécnico · Las 4 respuestas</div>
+      <div class="mnemo-w">E · F · C · CO</div>
+      <div class="mnemo-e"><strong>E</strong>mocionales (lo que siento) · <strong>F</strong>isiológicas/Biológicas (lo que siento físicamente) · <strong>C</strong>ognitivas (lo que pienso) · <strong>Co</strong>nductuales (lo que hago)</div>
+    </div>
+    <div class="grid">
+      <div class="card c-mo"><div class="ct">1. Emocionales</div><div class="cb">Ansiedad, depresión, inquietud, pesimismo. Las más frecuentes y relacionadas con el estrés.</div></div>
+      <div class="card c-mo"><div class="ct">2. Fisiológicas (= Angustia)</div><div class="cb">Palpitaciones, taquicardia, ↑ tensión arterial, calor, palidez, ahogo, náuseas, vómitos, diarrea, sudoración, pupilas dilatadas, mareos.</div></div>
+      <div class="card c-mo"><div class="ct">3. Cognitivas</div><div class="cb">Falta o incapacidad de concentración, olvidos frecuentes, preocupación, miedo, inseguridad, pérdida de control, bloqueo mental, conductas suicidas.</div></div>
+      <div class="card c-mo"><div class="ct">4. Conductuales</div><div class="cb">Hiperactividad, movimientos repetitivos, tartamudeo, risa nerviosa, fumar/beber en exceso, morderse uñas, ↑/↓ apetito, sueño alterado, actos violentos.</div></div>
+    </div>
+    <div class="alert aw"><strong>TRAMPA:</strong> "Bloqueo mental" = respuesta <strong>COGNITIVA</strong> (no fisiológica). "Risa nerviosa" = <strong>CONDUCTUAL</strong>. "Inquietud" y "pesimismo" = <strong>EMOCIONALES</strong>.</div>
+  </div>
+</div>
+
+<!-- S6 EL MIEDO -->
+<div class="section s-co" id="s6">
+  <div class="sh"><div class="sn">6</div><div class="st">El Miedo — Escala de Emilio Mira</div></div>
+  <div class="sb">
+    <p><strong>Pánico</strong> = miedo exagerado + ansiedad intensa. El miedo se contagia socialmente. Ante un ataque de pánico: <em>separar a la persona del grupo</em> para evitar el contagio.</p>
+    <h3>Los 6 Estadios del Miedo (Emilio Mira) <span style="background:#7c2d12;color:#fed7aa;font-size:.7rem;padding:.1rem .4rem;border-radius:4px;margin-left:.3rem;">EXAMEN</span></h3>
+    <div class="mnemo">
+      <div class="mnemo-l">Nemotécnico · 6 estadios</div>
+      <div class="mnemo-w">PrP · Pre · PrA · AA · E · T</div>
+      <div class="mnemo-e"><strong>Pr</strong>udencia → <strong>Pre</strong>caución → <strong>PrA</strong>larma → <strong>A</strong>ngustia <strong>A</strong>guda → <strong>E</strong>spanto → <strong>T</strong>error</div>
+    </div>
+    <table>
+      <tr><th>#</th><th>Estadio</th><th>Descripción</th><th>¿Puedo actuar?</th></tr>
+      <tr><td><strong>1</strong></td><td><strong>Prudencia</strong></td><td>Consciente del peligro. Acciones controladas psicológicamente.</td><td style="color:#86efac">✓ Sí</td></tr>
+      <tr><td><strong>2</strong></td><td><strong>Precaución</strong></td><td>Toma todas las providencias. Actitud serena. Conductas apropiadas.</td><td style="color:#86efac">✓ Sí</td></tr>
+      <tr><td><strong>3</strong></td><td><strong>Prevención/Alarma</strong></td><td>Vacilaciones y nerviosismo. Problemas para la labor de rescate.</td><td style="color:#fbbf24">⚠ Limitado</td></tr>
+      <tr><td><strong>4</strong></td><td><strong>Angustia Aguda</strong></td><td>Pierde dominio sobre sí mismo. Genera nueva emergencia. Sacarlo del lugar urgente.</td><td style="color:#f87171">✗ No</td></tr>
+      <tr><td><strong>5</strong></td><td><strong>Espanto</strong></td><td>Actos reflejos dominan. Prácticamente incapaz de acción adecuada.</td><td style="color:#f87171">✗ No</td></tr>
+      <tr><td><strong>6</strong></td><td><strong>Terror</strong></td><td>Paralizado. Incapaz de entender lo que sucede. Relajación de esfínteres. Puede morir de miedo (adrenalina).</td><td style="color:#f87171">✗ No</td></tr>
+    </table>
+    <div class="alert ar"><strong>TRAMPA:</strong> En el estadio 3 (prevención/alarma) aparecen <strong>vacilaciones y nerviosismo</strong> que tú como TES NO te puedes permitir. La acción correcta como TES es máximo estadio 2.</div>
+  </div>
+</div>
+
+<!-- S7 TRASTORNOS -->
+<div class="section s-ro" id="s7">
+  <div class="sh"><div class="sn">7</div><div class="st">Reacciones Neuropatológicas Duraderas (DSM-IV)</div></div>
+  <div class="sb">
+    <div class="grid">
+      <div class="card c-ro"><div class="ct">Trastorno Estrés Agudo</div><div class="cb">Tras vivencia traumática. <strong>Dura 2 días a 4 semanas.</strong> Síntomas: aturdimiento, sobresaltos, inquietud motora, insomnio, irritabilidad.</div></div>
+      <div class="card c-ro"><div class="ct">Trastorno Estrés Postraumático (TEPT)</div><div class="cb">Igual que el agudo pero <strong>más de 4 semanas</strong>. Síntomas pueden haberse incrementado. Afecta vida familiar, laboral y social.</div></div>
+      <div class="card c-ro"><div class="ct">Ansiedad Generalizada</div><div class="cb">Síntomas sin causa: fatiga, inquietud, dificultad dormir, <strong>irritabilidad, tensión muscular.</strong></div></div>
+      <div class="card c-ro"><div class="ct">Fobias</div><div class="cb">Temores irracionales, incontrolables, desproporcionados.<br><span class="tag t-ro">Cinofobia</span>perros<br><span class="tag t-ro">Claustrofobia</span>lugares cerrados<br><span class="tag t-ro">Hematofobia</span>sangre<br><span class="tag t-ro">Agorafobia</span>espacios abiertos<br><span class="tag t-ro">Aerofobia</span>volar</div></div>
+      <div class="card c-ro"><div class="ct">Trastorno de Pánico</div><div class="cb">Aparición brusca del miedo <em>sin estímulo amenazador</em>. Síntomas: temblores, sudoración, náuseas, mareo, dolor pecho, sensación asfixia.</div></div>
+      <div class="card c-ro"><div class="ct">TOC — Trastorno Obsesivo Compulsivo</div><div class="cb">Ideas que se repiten (obsesiones) + conductas rituales para mitigar la ansiedad (compulsiones). Ej: abrir/cerrar cerradura repetidamente.</div></div>
+      <div class="card c-ro"><div class="ct">Ansiedad por Separación</div><div class="cb">Temor excesivo a ser separado de familiares. Sobre todo en niños. Síntomas: pánico al separarse, pesadillas sobre separación.</div></div>
+    </div>
+    <div class="mnemo">
+      <div class="mnemo-l">Las fobias más importantes a recordar</div>
+      <div class="mnemo-w">CINOFOBIA · CLAUSTROFOBIA · HEMATOFOBIA · AGORAFOBIA · AEROFOBIA</div>
+      <div class="mnemo-e">Perros · Cerrado · Sangre · Espacios abiertos · Volar</div>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;padding:1.5rem 0 .5rem;color:#4a5568;font-size:.75rem;">
+  Resumen basado íntegramente en APSE02 · APOYO PSICOLÓGICO EN SITUACIONES DE EMERGENCIA
+</div>
+</div>
+</body>
+</html>
